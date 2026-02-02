@@ -1,0 +1,405 @@
+{% comment %}
+  HOUSE OF MAYAVI: THE LIGHT GRIMOIRE
+  Prestige Editorial High-Fashion Theme
+  Palette: Silk Ivory (#FDFCFB), Bone (#F4F1EE), Abyssal Purple (#0A0612), Alchemical Gold (#C9B037)
+{% endcomment %}
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+  :root {
+    --silk-ivory: #FDFCFB;
+    --bone-parchment: #F4F1EE;
+    --abyssal-purple: #0A0612;
+    --alchemical-gold: #C9B037;
+    --ritual-silver: #A8A8A8;
+  }
+
+  body {
+    background-color: var(--silk-ivory);
+    color: var(--abyssal-purple);
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+
+  .font-cinzel { font-family: 'Cinzel', serif; }
+
+  /* SURPRISE LIGHT THEME TEXTURE */
+  .paper-texture {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.03;
+    mix-blend-mode: overlay;
+    background-image: url('https://www.transparenttextures.com/patterns/handmade-paper.png');
+  }
+
+  /* ALCHEMICAL GOLD ACTIVATION */
+  .gold-touch { transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
+  .gold-touch:hover { color: var(--alchemical-gold) !important; border-color: var(--alchemical-gold) !important; }
+  
+  .btn-initiation {
+    background: var(--abyssal-purple);
+    color: white;
+    transition: all 0.8s ease;
+    border: 1px solid var(--abyssal-purple);
+  }
+  .btn-initiation:hover {
+    background: white;
+    color: black;
+    border-color: var(--alchemical-gold);
+    transform: translateY(-2px);
+    box-shadow: 0 20px 40px rgba(201, 176, 55, 0.15);
+  }
+
+  /* NAVIGATION LOGIC */
+  [data-view] { display: none; }
+  [data-view].active-view { display: block; animation: fadeIn 1.2s ease-out; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .blueprint-overlay {
+    background-image: linear-gradient(var(--abyssal-purple) 0.5px, transparent 0.5px), linear-gradient(90deg, var(--abyssal-purple) 0.5px, transparent 0.5px);
+    background-size: 100px 100px;
+    opacity: 0.03;
+  }
+
+  .video-portal video {
+    filter: grayscale(0.6) contrast(1.1);
+    transition: all 1.5s ease;
+  }
+  .video-portal:hover video { filter: grayscale(0) contrast(1); }
+
+  .writing-vertical {
+    writing-mode: vertical-lr;
+    transform: rotate(180deg);
+  }
+</style>
+
+<div class="paper-texture"></div>
+
+<!-- NAVIGATION -->
+<nav class="fixed w-full z-[100] px-6 md:px-10 py-6 md:py-10 flex justify-between items-start mix-blend-multiply">
+  <div class="flex flex-col cursor-pointer group" onclick="showView('home')">
+    <span class="font-cinzel text-2xl md:text-4xl tracking-[0.5em] text-[--abyssal-purple] group-hover:text-[--alchemical-gold] transition-all duration-700 uppercase leading-none">Mayavi</span>
+    <span class="text-[7px] tracking-[1.2em] text-[--ritual-silver] uppercase font-bold">House of Archetypes</span>
+  </div>
+  
+  <div class="hidden lg:flex gap-16 text-[10px] uppercase tracking-[0.8em] font-bold text-[--abyssal-purple]/40 pt-2">
+    <span class="hover:text-[--alchemical-gold] cursor-pointer transition-all" onclick="showView('home')">Palace</span>
+    <span class="hover:text-[--alchemical-gold] cursor-pointer transition-all" onclick="showView('chambers')">Chambers</span>
+    <span class="hover:text-[--alchemical-gold] cursor-pointer transition-all">Atelier</span>
+    <span class="hover:text-[--alchemical-gold] cursor-pointer transition-all">Archives</span>
+  </div>
+  
+  <div class="flex gap-8 text-[--abyssal-purple]/60 pt-2">
+    <div class="hover:text-[--alchemical-gold] cursor-pointer transition-colors uppercase text-[9px] font-bold tracking-widest">Search</div>
+    <div class="hover:text-[--alchemical-gold] cursor-pointer transition-colors uppercase text-[9px] font-bold tracking-widest relative">
+        Bag (0)
+        <span class="absolute -top-3 -right-3 w-2 h-2 bg-[--alchemical-gold] rounded-full"></span>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT WRAPPER -->
+<main id="mayavi-app">
+
+  <!-- VIEW: HOME (THE THRESHOLD) -->
+  <div data-view="home" class="active-view">
+    <section class="relative h-screen flex items-center px-6 md:px-32 overflow-hidden border-b border-black/5">
+      <div class="absolute inset-0 blueprint-overlay"></div>
+      
+      <!-- HUMAN VISUAL SLOT 01: HERO MODEL -->
+      <div class="absolute right-0 top-0 w-full lg:w-[65%] h-full z-10 opacity-90 mix-blend-multiply grayscale contrast-125 brightness-105">
+         <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=2574&auto=format&fit=crop" class="w-full h-full object-cover" alt="Initiate Model">
+         <div class="absolute inset-0 bg-gradient-to-r from-[--silk-ivory] via-transparent to-transparent"></div>
+      </div>
+
+      <div class="relative z-20 w-full">
+        <div class="flex items-center gap-6 mb-12 opacity-30">
+          <div class="w-16 h-[1px] bg-[--alchemical-gold]"></div>
+          <span class="text-[10px] font-bold tracking-[2em] uppercase">Threshold 01</span>
+        </div>
+        <h1 class="font-cinzel text-6xl sm:text-8xl lg:text-[13rem] text-[--abyssal-purple] leading-[0.8] tracking-tighter mb-20">
+          SOUL <br> <span class="lg:pl-64 italic font-light text-[--ritual-silver]/20">MEETS</span> <br> <span class="text-[--abyssal-purple]/90">SUBSTANCE</span>
+        </h1>
+        <div class="flex flex-col lg:flex-row items-start lg:items-center gap-16">
+          <button onclick="showView('chambers')" class="btn-initiation px-20 py-8">
+            <span class="text-[11px] font-bold uppercase tracking-[1.5em]">Enter the Veil</span>
+          </button>
+          <div class="max-w-xs pl-10 border-l-2 border-[--alchemical-gold]/30">
+             <p class="text-[12px] text-[--abyssal-purple]/40 tracking-[0.4em] leading-[2.6] uppercase font-bold italic">
+               "WE BUILD SHRINES FOR THE LIVING. BLUEPRINTS FOR TRANSFORMATION."
+             </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE PILLARS (STRATEGY INTEGRATION) -->
+    <section class="bg-[--bone-parchment] py-60 px-10 border-y border-black/5 relative">
+        <div class="max-w-[1800px] mx-auto">
+          <div class="flex flex-col lg:flex-row justify-between items-end mb-40 gap-10">
+             <h2 class="font-cinzel text-7xl md:text-9xl tracking-widest uppercase leading-none text-[--abyssal-purple]">The <br> Grimoire</h2>
+             <div class="max-w-md text-right border-r-4 border-[--alchemical-gold]/40 pr-12">
+                <p class="text-[11px] tracking-[1.5em] text-[--alchemical-gold] font-bold uppercase mb-4">Five Pillars</p>
+                <p class="text-[13px] tracking-[0.5em] leading-[2.8] uppercase font-bold italic opacity-30">
+                  "Encoded human experience repeating across time."
+                </p>
+             </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-5 gap-px bg-black/5 border border-black/5">
+             <div class="p-16 bg-white transition-all duration-700 hover:shadow-2xl z-10 gold-touch group">
+                <h3 class="font-cinzel text-2xl tracking-widest mb-6">MAYA</h3>
+                <span class="text-[--alchemical-gold] text-[8px] font-bold tracking-[2em] uppercase mb-10 block">Layered Reality</span>
+                <p class="text-[11px] tracking-[0.4em] leading-loose uppercase italic opacity-40">Section P-01</p>
+             </div>
+             <div class="p-16 bg-[--bone-parchment] transition-all duration-700 opacity-50 grayscale hover:opacity-100 hover:grayscale-0 gold-touch group">
+                <h3 class="font-cinzel text-2xl tracking-widest mb-6 uppercase">Archetypes</h3>
+                <span class="text-[--alchemical-gold] text-[8px] font-bold tracking-[2em] uppercase mb-10 block">The Multitudes</span>
+                <p class="text-[11px] tracking-[0.4em] leading-loose uppercase italic opacity-40">Section P-02</p>
+             </div>
+             <!-- REPEAT FOR OTHER PILLARS IN FULL IMPLEMENTATION -->
+             <div class="p-16 bg-[--bone-parchment] hidden md:block opacity-50 grayscale hover:opacity-100 gold-touch">
+                <h3 class="font-cinzel text-2xl tracking-widest mb-6">STRUCTURE</h3>
+                <span class="text-[--alchemical-gold] text-[8px] font-bold tracking-[2em] uppercase mb-10 block">Geometry</span>
+                <p class="text-[11px] tracking-[0.4em] leading-loose uppercase italic opacity-40">Section P-03</p>
+             </div>
+             <div class="p-16 bg-[--bone-parchment] hidden md:block opacity-50 grayscale hover:opacity-100 gold-touch">
+                <h3 class="font-cinzel text-2xl tracking-widest mb-6 uppercase">Talisman</h3>
+                <span class="text-[--alchemical-gold] text-[8px] font-bold tracking-[2em] uppercase mb-10 block">Activation</span>
+                <p class="text-[11px] tracking-[0.4em] leading-loose uppercase italic opacity-40">Section P-04</p>
+             </div>
+             <div class="p-16 bg-[--bone-parchment] hidden md:block opacity-50 grayscale hover:opacity-100 gold-touch">
+                <h3 class="font-cinzel text-2xl tracking-widest mb-6">MYTH</h3>
+                <span class="text-[--alchemical-gold] text-[8px] font-bold tracking-[2em] uppercase mb-10 block">Memory</span>
+                <p class="text-[11px] tracking-[0.4em] leading-loose uppercase italic opacity-40">Section P-05</p>
+             </div>
+          </div>
+        </div>
+    </section>
+  </div>
+
+  <!-- VIEW: CHAMBERS (THE SANCTUM) -->
+  <div data-view="chambers">
+    <section class="min-h-screen pt-72 px-6 md:px-10 pb-40">
+      <div class="max-w-[1700px] mx-auto">
+        <div class="grid grid-cols-12 mb-64 gap-12 items-end">
+          <div class="col-span-12 lg:col-span-9 space-y-10">
+             <span class="text-[--alchemical-gold] text-[11px] tracking-[2em] uppercase font-bold italic underline underline-offset-8 decoration-[--alchemical-gold]/30">The Sanctum Hub</span>
+             <h2 class="font-cinzel text-8xl md:text-[14rem] tracking-widest uppercase leading-none font-bold">Chambers</h2>
+          </div>
+          <div class="col-span-12 lg:col-span-3 border-l-4 border-[--alchemical-gold]/20 pl-16 py-12">
+             <p class="text-[13px] tracking-[0.5em] leading-[3] uppercase font-bold italic opacity-30">
+               "SELECT YOUR ARCHETYPE AND EMBODY THE POWER YOU ALREADY CARRY."
+             </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 gap-y-64 lg:gap-y-0">
+          <!-- NAGA PORTAL -->
+          <div class="col-span-12 lg:col-span-5 group cursor-pointer" onclick="showView('siren')">
+             <div class="relative aspect-[3/5] border border-black/5 bg-[--bone-parchment] overflow-hidden rounded-t-full transition-all duration-1000 hover:border-[--alchemical-gold] hover:translate-y-[-30px] shadow-2xl">
+                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=2576&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover grayscale opacity-60 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-[2s]">
+                <div class="absolute inset-0 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-700 backdrop-blur-md">
+                   <span class="text-[--alchemical-gold] text-[11px] tracking-[2em] mb-10 font-bold uppercase">Activation: Naga</span>
+                   <h4 class="font-cinzel text-4xl italic text-center uppercase tracking-widest leading-tight text-black">Wisdom <br> & <br> Rebirth</h4>
+                </div>
+             </div>
+             <h3 class="font-cinzel text-6xl tracking-[0.5em] mt-20 uppercase font-bold group-hover:text-[--alchemical-gold] transition-all duration-700">Naga</h3>
+          </div>
+
+          <!-- SIRREN PORTAL -->
+          <div class="col-span-12 lg:col-span-6 lg:col-start-7 lg:mt-80 group cursor-pointer" onclick="showView('siren')">
+             <div class="relative aspect-video border border-black/5 bg-[--bone-parchment] overflow-hidden rounded-t-[500px] transition-all duration-1000 hover:border-cyan-500/30 hover:translate-y-[-30px] shadow-2xl">
+                <img src="https://images.unsplash.com/photo-1523450001312-faa4e2e31f0f?q=80&w=2672&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover grayscale opacity-60 group-hover:grayscale-0 transition-all duration-[2s]">
+                <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-1000 backdrop-blur-md text-black">
+                    <span class="text-2xl tracking-[4em] uppercase font-bold pl-12 font-cinzel">SIRREN</span>
+                </div>
+             </div>
+             <div class="mt-24 space-y-12 text-right lg:text-left">
+                <h3 class="font-cinzel text-8xl md:text-[10rem] tracking-[0.2em] uppercase font-bold leading-none opacity-10 group-hover:opacity-100 group-hover:text-[--alchemical-gold] transition-all duration-1000">Deep</h3>
+                <p class="max-w-sm ml-auto lg:ml-0 text-[13px] tracking-[0.8em] leading-[3] uppercase italic font-bold border-l-2 border-[--alchemical-gold] pl-10 opacity-30">
+                  Voice-as-power rituals.
+                </p>
+             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- VIEW: SIREN (IMMERSIVE COLLECTION) -->
+  <div data-view="siren">
+    <section class="h-screen relative flex items-center px-6 md:px-32">
+        <div class="absolute right-0 top-0 w-3/4 h-3/4 opacity-[0.03] pointer-events-none">
+            <svg viewBox="0 0 24 24" class="w-full h-full text-[--alchemical-gold]" fill="none" stroke="currentColor" stroke-width="0.01"><circle cx="12" cy="12" r="10"/></svg>
+        </div>
+        <div class="relative z-10 w-full space-y-24">
+            <span class="text-[--alchemical-gold] text-[11px] tracking-[3em] uppercase font-bold italic">Chapter III: The Deep</span>
+            <h1 class="font-cinzel text-9xl md:text-[22rem] leading-none tracking-tighter opacity-90 font-bold">SIRREN</h1>
+            <div class="max-w-2xl border-l-[4px] border-[--alchemical-gold] pl-16 py-10">
+                <p class="text-[24px] tracking-[0.4em] leading-[2.2] uppercase font-light italic opacity-40">"Some pieces don't decorate. They stay."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MASONRY RELIC GRID -->
+    <section class="grid grid-cols-1 md:grid-cols-4 gap-x-12 gap-y-40 py-60 max-w-[1900px] mx-auto px-6 md:px-10">
+        <div class="md:col-span-2 group cursor-pointer" onclick="showView('product')">
+            <div class="aspect-[3/4] bg-[--bone-parchment] border border-black/5 relative overflow-hidden transition-all duration-1000 hover:border-[--alchemical-gold] shadow-lg">
+                <div class="absolute inset-0 bg-[--abyssal-purple] translate-y-full group-hover:translate-y-0 transition-transform duration-700 z-10"></div>
+                <div class="absolute inset-0 flex flex-col items-center justify-center p-12 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-20 text-white">
+                    <h4 class="font-cinzel text-4xl uppercase tracking-widest text-center mb-10">Abyssal Nest</h4>
+                    <button class="text-[10px] tracking-[1.5em] font-bold border-b border-[--alchemical-gold] pb-2 text-[--alchemical-gold]">Examine Relic</button>
+                </div>
+                <div class="absolute top-10 right-10 text-[9px] font-bold tracking-[1em] opacity-10 group-hover:opacity-0 transition-opacity uppercase">Relic No. 001A</div>
+            </div>
+        </div>
+        <div class="md:col-span-1 group cursor-pointer lg:mt-24" onclick="showView('product')">
+            <div class="aspect-[3/4] bg-[--bone-parchment] border border-black/5 relative overflow-hidden transition-all duration-1000 hover:border-[--alchemical-gold] shadow-lg">
+                <div class="absolute inset-0 bg-[--abyssal-purple] translate-y-full group-hover:translate-y-0 transition-transform duration-700 z-10"></div>
+                <div class="absolute inset-0 flex flex-col items-center justify-center p-12 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-20 text-white">
+                    <h4 class="font-cinzel text-2xl uppercase tracking-widest text-center mb-10">Siren Cuff</h4>
+                    <button class="text-[10px] tracking-[1.5em] font-bold border-b border-[--alchemical-gold] pb-2 text-[--alchemical-gold]">Examine</button>
+                </div>
+            </div>
+        </div>
+        <!-- MORE PRODUCT SLOTS... -->
+    </section>
+  </div>
+
+  <!-- VIEW: PRODUCT (THE RELIC) -->
+  <div data-view="product">
+    <section class="min-h-screen pt-72 px-6 md:px-10 pb-40">
+        <div class="max-w-[1800px] mx-auto flex flex-col lg:flex-row gap-40">
+            <div class="w-full lg:w-3/5 space-y-20">
+                <div class="aspect-[4/5] bg-[--bone-parchment] border border-black/5 relative overflow-hidden group shadow-2xl hover:border-[--alchemical-gold] transition-all duration-1000">
+                   <img src="https://images.unsplash.com/photo-1610492314470-349f2913be21?q=80&w=2574&auto=format&fit=crop" class="w-full h-full object-cover grayscale opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-[4s]">
+                   <div class="absolute top-12 left-12 space-y-6 pointer-events-none">
+                      <span class="text-[--alchemical-gold] text-[11px] font-bold tracking-[2em] uppercase block italic">Relic Reference 001-A</span>
+                      <div class="h-[1px] w-20 bg-[--alchemical-gold]/30"></div>
+                      <span class="text-[9px] tracking-[1em] uppercase font-bold opacity-30 block text-black">Scale 1:100 Detailed</span>
+                   </div>
+                </div>
+            </div>
+
+            <div class="w-full lg:w-2/5 flex flex-col justify-center space-y-24">
+                <div class="space-y-12">
+                   <div class="flex items-center gap-10">
+                      <span class="text-[--alchemical-gold] text-[12px] font-bold tracking-[2em] uppercase">Sirren Relic</span>
+                      <div class="flex-1 h-[1px] bg-black/5"></div>
+                   </div>
+                   <h1 class="font-cinzel text-8xl md:text-[10rem] uppercase leading-[0.8] font-bold tracking-tight">Abyssal <br> Nest</h1>
+                   <p class="font-serif italic text-6xl text-[--abyssal-purple]/20 transition-all hover:text-[--alchemical-gold] cursor-default leading-none">$1,200.00</p>
+                </div>
+                <p class="text-[14px] leading-[3] tracking-[0.5em] uppercase font-bold italic opacity-30 border-l-[4px] border-[--alchemical-gold]/40 pl-16">
+                    "A talisman for those who carry the tide within. hand-cast sculptural silver activated by your spirit."
+                </p>
+                <div class="space-y-10">
+                   <div class="flex justify-between border-b border-black/5 pb-10 group">
+                      <span class="text-[10px] tracking-[1em] uppercase font-bold opacity-30 group-hover:text-[--alchemical-gold] transition-all">Materiality</span>
+                      <span class="text-[11px] tracking-[0.3em] uppercase font-bold">Fine Silver / Pearl</span>
+                   </div>
+                   <div class="flex justify-between border-b border-black/5 pb-10 group">
+                      <span class="text-[10px] tracking-[1em] uppercase font-bold opacity-30 group-hover:text-[--alchemical-gold] transition-all">Origin</span>
+                      <span class="text-[11px] tracking-[0.3em] uppercase font-bold">Jaipur Sanctum</span>
+                   </div>
+                </div>
+                <button class="group relative w-full bg-[--abyssal-purple] py-12 text-white overflow-hidden shadow-2xl transition-all duration-1000 hover:bg-white hover:text-black hover:border-black">
+                    <div class="absolute inset-0 bg-[--alchemical-gold] translate-x-[-100%] group-hover:translate-x-0 transition-transform duration-700"></div>
+                    <span class="relative z-10 text-[14px] font-bold uppercase tracking-[2.5em] pl-[2.5em]">Claim Relic</span>
+                </button>
+            </div>
+        </div>
+    </section>
+  </div>
+
+  <!-- FOOTER: ABYSSAL PURPLE ANCHOR -->
+  <footer class="bg-[--abyssal-purple] pt-80 pb-20 px-6 md:px-10 relative overflow-hidden">
+     <div class="max-w-[1900px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-32 relative z-10 text-white">
+        <div class="md:col-span-6 space-y-20">
+           <div class="space-y-6">
+              <h4 class="font-cinzel text-8xl tracking-[0.5em] opacity-10">Mayavi</h4>
+              <div class="flex items-center gap-10">
+                 <span class="text-[--alchemical-gold] text-[12px] font-bold tracking-[2.5em] uppercase italic">Blueprints Meet Magic</span>
+              </div>
+           </div>
+           <p class="text-white/30 text-[14px] leading-[3.5] tracking-[0.6em] uppercase italic border-l-4 border-[--alchemical-gold]/40 pl-20 max-w-2xl font-bold">
+              "WE ARE THE CULTURAL INFRASTRUCTURE FOR MODERN MYTHOLOGY. BUILD THE PALACE WITHIN."
+           </p>
+        </div>
+        <div class="md:col-span-2 space-y-12">
+            <h5 class="text-[--alchemical-gold] text-[12px] uppercase tracking-[2em] font-bold">Palace Map</h5>
+            <div class="flex flex-col gap-10 text-white/30 text-[11px] tracking-[1em] uppercase font-bold">
+               <span onclick="showView('chambers')" class="hover:text-white cursor-pointer">Chambers</span>
+               <span class="hover:text-white cursor-pointer">Atelier</span>
+               <span class="hover:text-white cursor-pointer">Lineage</span>
+            </div>
+        </div>
+        <div class="md:col-span-4 space-y-24">
+           <div class="space-y-12">
+              <h5 class="text-[--alchemical-gold] text-[12px] uppercase tracking-[2em] font-bold">Initiation</h5>
+              <div class="border-b-[3px] border-white/5 pb-10 flex items-end justify-between group cursor-pointer hover:border-[--alchemical-gold]/50 transition-all duration-700">
+                 <input type="text" placeholder="JOIN THE LINEAGE" class="bg-transparent border-none text-white focus:ring-0 w-full placeholder:text-white/10 text-[15px] tracking-[1.5em] font-bold uppercase">
+                 <span class="text-[--alchemical-gold] text-4xl group-hover:rotate-90 transition-all">+</span>
+              </div>
+           </div>
+        </div>
+     </div>
+     <div class="max-w-[1900px] mx-auto mt-80 pt-20 border-t border-white/5 text-[11px] text-white/10 tracking-[4em] uppercase font-bold text-center">
+        © 2026 House of Mayavi • Jaipur Sanctum • Surprising Light
+     </div>
+  </footer>
+
+</main>
+
+<script>
+  function showView(viewName) {
+    const views = document.querySelectorAll('[data-view]');
+    views.forEach(v => {
+      v.classList.remove('active-view');
+      if(v.getAttribute('data-view') === viewName) {
+        v.classList.add('active-view');
+      }
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Handle header scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 80) {
+      nav.classList.add('bg-white/90', 'backdrop-blur-xl', 'border-b', 'border-black/5');
+      nav.style.paddingTop = '1.5rem';
+      nav.style.paddingBottom = '1.5rem';
+    } else {
+      nav.classList.remove('bg-white/90', 'backdrop-blur-xl', 'border-b', 'border-black/5');
+      nav.style.paddingTop = '2.5rem';
+      nav.style.paddingBottom = '2.5rem';
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Mayavi Master Experience",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Surprising Light Theme"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Mayavi Master Experience"
+    }
+  ]
+}
+{% endschema %}
